@@ -5,7 +5,7 @@ const router = Router();
 
 // Copy only editable fields, so clients cannot set _id or timestamps.
 function pickFields(body = {}) {
-  const fields = ['company', 'role', 'status', 'appliedOn', 'notes'];
+  const fields = ['company', 'role', 'status', 'appliedOn', 'notes', 'jobUrl'];
   return Object.fromEntries(fields.filter((f) => body[f] !== undefined).map((f) => [f, body[f]]));
 }
 

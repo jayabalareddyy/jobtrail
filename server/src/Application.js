@@ -9,6 +9,15 @@ const schema = new mongoose.Schema(
     status: { type: String, enum: STATUSES, default: 'Applied' },
     appliedOn: { type: Date, default: Date.now },
     notes: { type: String, trim: true, maxlength: 500, default: '' },
+    jobUrl: {
+      type: String,
+      trim: true,
+      match: [
+        /^(|https?:\/\/.+)$/i,
+        'Job URL must start with http:// or https://',
+      ],
+      default: '',
+    },
   },
   { timestamps: true },
 );

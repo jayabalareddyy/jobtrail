@@ -11,6 +11,9 @@ export default function ApplicationList({ items, onEdit, onDelete, onStatusChang
             <h2>{item.role}</h2>
             <p>{item.company}, applied {new Date(item.appliedOn).toLocaleDateString(undefined, { timeZone: 'UTC' })}</p>
             {item.notes && <p>{item.notes}</p>}
+            {item.jobUrl && (
+              <p><a href={item.jobUrl} target="_blank" rel="noopener noreferrer">{item.jobUrl}</a></p>
+            )}
           </div>
           <div>
             <select aria-label={`Status for ${item.company}`} value={item.status} onChange={(e) => onStatusChange(item._id, e.target.value)}>
